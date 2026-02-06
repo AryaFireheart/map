@@ -1,0 +1,12 @@
+{
+  "name": "map-distance-tool",
+  "version": "1.0.0",
+  "main": "map-main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^30.0.0"
+  }
+}

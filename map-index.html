@@ -1,0 +1,39 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Map Distance Tool</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    html, body { height: 100%; margin: 0; background: #0f1115; color: #e7eaf0; font-family: system-ui; }
+    #topbar { display: flex; gap: 10px; align-items: center; padding: 10px; background: #0b0d12; user-select: none; }
+    button { background: #1b2330; color: #e7eaf0; border: 1px solid #333; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+    button:active { transform: translateY(1px); }
+    #readout { margin-left: auto; text-align: right; }
+    canvas { width: 100%; height: calc(100% - 52px); display: block; }
+    #hint { opacity: 0.75; font-size: 12px; margin-left: 6px; }
+  </style>
+</head>
+<body>
+  <div id="topbar">
+    <button id="openBtn">Open Map…</button>
+    <button id="clearBtn">Clear</button>
+
+    <button id="zoomOutBtn" title="Zoom out">−</button>
+    <button id="zoomInBtn" title="Zoom in">+</button>
+    <button id="fitBtn" title="Fit image to window">Fit</button>
+    <button id="resetViewBtn" title="Reset view to 100%">Reset</button>
+    <span id="hint">Mouse wheel to zoom (centers on cursor)</span>
+
+    <div id="readout">
+      <div id="kmText">— km</div>
+      <div id="pxText">— px</div>
+    </div>
+  </div>
+
+  <canvas id="mapCanvas"></canvas>
+  <input id="fileInput" type="file" accept="image/*" hidden />
+
+  <script src="map-renderer.js"></script>
+</body>
+</html>
